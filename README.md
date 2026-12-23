@@ -2,7 +2,7 @@
 
 A beginner-friendly **Data Science / EDA project** using the Titanic passenger dataset.
 
-This repository follows the learning flow I have completed so far: **Python → NumPy → Pandas → Real-Data Analysis → EDA → Visualization**.
+This repository documents a hands-on learning path: **Python → NumPy → Pandas → Data Cleaning → Feature Engineering → EDA → Visualization → Statistics → Regression**.
 
 ## Learning flow
 
@@ -53,24 +53,21 @@ df["family_size"].corr(df["fare"])
 df.corr(numeric_only=True)
 ```
 
-Correlation is used to measure the strength and direction of a relationship between numerical variables.
+Correlation measures the strength and direction of a linear relationship between numerical variables.
 
 ### 7. Visualization with Matplotlib
 
 #### Bar chart
 Used to compare categories.
 
-Example:
 ```python
 survival_rate = df.groupby("pclass")["survived"].mean() * 100
-
 plt.bar(survival_rate.index, survival_rate.values)
 ```
 
 #### Scatter plot
 Used to visualize the relationship between two numerical variables.
 
-Example:
 ```python
 plt.scatter(df["age"], df["fare"])
 ```
@@ -78,10 +75,93 @@ plt.scatter(df["age"], df["fare"])
 #### Histogram
 Used to understand the distribution of one numerical variable.
 
-Example:
 ```python
 plt.hist(df["age"])
+plt.hist(df["fare"])
 ```
+
+#### Box plot
+Used to compare distributions and identify the median, spread and potential outliers.
+
+```python
+plt.boxplot(df["fare"])
+```
+
+### 8. Statistics
+Covered:
+- Mean
+- Median
+- Mode
+- Range
+- Variance
+- Standard deviation
+- Percentiles
+- Interpreting `describe()`
+- Population vs sample
+- Parameter vs statistic
+
+Examples:
+```python
+df["age"].mean()
+df["age"].median()
+df["age"].mode()[0]
+df["age"].std()
+df["age"].quantile(0.75)
+df["age"].var()
+```
+
+### 9. Hypothesis testing
+Learned the basic concepts of:
+- Null hypothesis (H₀)
+- Alternative hypothesis (H₁)
+- Significance level
+- p-value
+- Rejecting vs not rejecting H₀
+- t-test for comparing the means of two groups
+
+A common significance level is 0.05:
+- p-value < 0.05 → reject H₀
+- p-value ≥ 0.05 → do not reject H₀
+
+### 10. Confidence intervals
+Learned that a confidence interval gives a range of plausible values for a population parameter.
+
+Common confidence levels:
+- 90%
+- 95%
+- 99%
+
+Higher confidence generally produces a wider interval.
+
+### 11. Linear regression concepts
+Covered:
+- Independent variable (X)
+- Dependent variable / target (Y)
+- Regression direction
+- Slope
+- Intercept
+- Prediction
+- Residuals
+- R²
+
+Basic equation:
+```
+Y = mX + b
+```
+
+Residual:
+```
+Residual = Actual - Predicted
+```
+
+For example, when predicting age from fare:
+```
+X = Fare
+Y = Age
+Fare → Age
+```
+
+The Titanic age-fare correlation is approximately **0.10**, which is very weak. For a simple one-predictor linear regression, R² is approximately correlation², so 0.10² ≈ **0.01**. This suggests fare alone would explain only about 1% of the linear variation in age.
 
 ## Dataset
 
@@ -95,7 +175,7 @@ The project uses the Titanic passenger dataset. The CSV contains passenger infor
 - `parch`
 - `fare`
 - `embarked`
-- additional Titanic-related columns
+- `family_size` created during feature engineering
 
 The dataset contains **891 passenger records**.
 
@@ -112,6 +192,9 @@ The project explores questions such as:
 - Is there a relationship between age and fare?
 - Is there a relationship between family size and fare?
 - What does the distribution of passenger age and fare look like?
+- Are there potential fare outliers?
+- How do survivor and non-survivor fares differ?
+- Can fare be used to predict age with linear regression?
 
 ## Important findings
 
@@ -122,12 +205,13 @@ Some findings from the analysis:
 - Second-class survival was about **47%**.
 - Third-class survival was about **24%**.
 - Female survival was much higher than male survival.
+- Survivors had a higher average fare than non-survivors.
+- Fare is right-skewed, with some unusually high fares.
 - `pclass` has a moderate negative correlation with survival because a larger class number represents a lower passenger class.
 - `fare` has a weak positive correlation with survival.
 - `age` and `fare` have a very weak positive correlation.
 - `family_size` and `fare` have a weak positive correlation.
-
-Correlation does **not** prove causation; it only describes the strength and direction of a numerical relationship.
+- Correlation does **not** prove causation.
 
 ## Project structure
 
@@ -151,9 +235,9 @@ numpy-pandas-real-data-analysis/
 
 ## Current status
 
-**Completed:** NumPy → Pandas → basic data cleaning → feature engineering → grouping → correlation → basic EDA → Matplotlib visualization.
+**Completed:** NumPy → Pandas → data cleaning → feature engineering → grouping → correlation → EDA → Matplotlib visualization → basic statistics → hypothesis testing concepts → confidence intervals → linear regression concepts.
 
-**Next:** Box plots and deeper EDA, followed by statistics, regression, machine learning, and eventually a capstone project.
+**Next:** Multiple linear regression and practical model building, followed by machine learning and eventually a capstone project.
 
 ## How to use
 
